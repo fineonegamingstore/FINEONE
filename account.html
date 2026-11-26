@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FINEONE | My Account</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6fb;
+    color: #222;
+    transition: 0.3s;
+}
+
+header {
+    background: #111827;
+    color: white;
+    padding: 18px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    letter-spacing: 2px;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 15px;
+}
+
+.welcome {
+    background: linear-gradient(135deg, #2563eb, #111827);
+    color: white;
+    padding: 30px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+}
+
+.welcome h2 {
+    margin-bottom: 10px;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    gap: 20px;
+}
+
+.sidebar, .content {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 4px 15px #00000008;
+}
+
+.sidebar button {
+    width: 100%;
+    padding: 13px;
+    margin: 5px 0;
+    border: none;
+    background: #f3f4f6;
+    border-radius: 9px;
+    cursor: pointer;
+    text-align: left;
+    font-size: 15px;
+}
+
+.sidebar button:hover,
+.sidebar button.active {
+    background: #2563eb;
+    color: white;
+}
+
+.section {
+    display: none;
+}
+
+.section.active {
+    display: block;
+}
+
+.section h2 {
+    margin-bottom: 20px;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+textarea {
+    min-height: 100px;
+}
+
+.primary {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.card {
+    border: 1px solid #eee;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+.card p {
+    margin: 8px 0;
+}
+
+.profile-pic {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #ddd;
+    margin-bottom: 15px;
+}
+
+.product-img {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #777;
+}
+
+body.dark {
+    background: #111827;
+    color: #eee;
+}
+
+body.dark .sidebar,
+body.dark .content,
+body.dark .card {
+    background: #1f2937;
+    color: #eee;
+    border-color: #374151;
+}
+
+body.dark .sidebar button {
+    background: #374151;
+    color: white;
+}
+
+body.dark input,
+body.dark textarea,
+body.dark select {
+    background: #111827;
+    color: white;
+    border-color: #444;
+}
+
+@media(max-width:700px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        padding: 15px;
+    }
+
+    .welcome {
+        padding: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>FINEONE</h1>
+    <a href="index.html">← Back to Store</a>
+</header>
+
+<div class="container">
+
+    <div class="welcome">
+        <h2>My Account 👋</h2>
+        <p>Welcome to your FINEONE customer dashboard.</p>
+    </div>
+
+    <div class="layout">
+
+        <div class="sidebar">
+
+            <button class="active" onclick="showSection('profile',this)">
+                👤 My Profile
+            </button>
+
+            <button onclick="showSection('login',this)">
+                🔐 Sign Up / Login
+            </button>
+
+            <button onclick="showSection('wishlist',this)">
+                ❤️ Wishlist
+            </button>
+
+            <button onclick="showSection('orders',this)">
+                📦 Your Orders
+            </button>
+
+            <button onclick="showSection('settings',this)">
+                ⚙️ Settings
+            </button>
+
+            <button onclick="showSection('theme',this)">
+                🎨 Themes
+            </button>
+
+            <button onclick="showSection('language',this)">
+                🌐 Language
+            </button>
+
+            <button onclick="showSection('tracking',this)">
+                🚚 Order Tracking
+            </button>
+
+            <button onclick="showSection('support',this)">
+                💬 Customer Support
+            </button>
+
+            <button onclick="showSection('reviews',this)">
+                ⭐ Reviews & Photos
+            </button>
+
+        </div>
+
+        <div class="content">
+
+            <!-- PROFILE -->
+            <div id="profile" class="section active">
+                <h2>My Profile</h2>
+
+                <img id="profileImage"
+                     class="profile-pic"
+                     src="logo.jpg"
+                     alt="Profile">
+
+                <input type="file"
+                       accept="image/*"
+                       onchange="uploadProfile(event)">
+
+                <label>Full Name</label>
+                <input id="customerName"
+                       placeholder="Enter your name">
+
+                <label>Email</label>
+                <input id="customerEmail"
+                       type="email"
+                       placeholder="Enter email">
+
+                <label>Mobile Number</label>
+                <input id="customerPhone"
+                       placeholder="Enter mobile">
+
+                <button class="primary"
+                        onclick="saveProfile()">
+                    Save Profile
+                </button>
+            </div>
+
+            <!-- LOGIN -->
+            <div id="login" class="section">
+                <h2>Sign Up / Login</h2>
+
+                <p>
+                    Create your customer profile.
+                    Real secure login will be connected later.
+                </p>
+
+                <input id="loginName"
+                       placeholder="Your name">
+
+                <input id="loginEmail"
+                       type="email"
+                       placeholder="Your email">
+
+                <button class="primary"
+                        onclick="demoLogin()">
+                    Continue
+                </button>
+
+                <p id="loginMessage"></p>
+            </div>
+
+            <!-- WISHLIST -->
+            <div id="wishlist" class="section">
+                <h2>My Wishlist ❤️</h2>
+
+                <div class="card">
+                    <img src="product.jpg"
+                         class="product-img"
+                         alt="FINEONE Product">
+
+                    <h3>FINEONE Product</h3>
+                    <p>Price: ₹199</p>
+
+                    <button class="primary"
+                            onclick="addWishlist()">
+                        Add to Wishlist
+                    </button>
+                </div>
+
+                <div id="wishlistItems"></div>
+            </div>
+
+            <!-- ORDERS -->
+            <div id="orders" class="section">
+                <h2>Your Orders 📦</h2>
+
+                <div class="card">
+                    <p>Your order history will appear here.</p>
+                    <p>Place an order to see your orders.</p>
+                </div>
+            </div>
+
+            <!-- SETTINGS -->
+            <div id="settings" class="section">
+                <h2>Settings ⚙️</h2>
+
+                <label>Notifications</label>
+                <select id="notifications">
+                    <option>Enabled</option>
+                    <option>Disabled</option>
+                </select>
+
+                <label>Account</label>
+                <p>Manage your customer profile and preferences.</p>
+
+                <button class="primary"
+                        onclick="saveSettings()">
+                    Save Settings
+                </button>
+            </div>
+
+            <!-- THEME -->
+            <div id="theme" class="section">
+                <h2>Choose Theme 🎨</h2>
+
+                <button class="primary"
+                        onclick="setTheme('light')">
+                    Light Theme
+                </button>
+
+                <button class="primary"
+                        onclick="setTheme('dark')">
+                    Dark Theme
+                </button>
+            </div>
+
+            <!-- LANGUAGE -->
+            <div id="language" class="section">
+                <h2>Language 🌐</h2>
+
+                <select id="languageSelect"
+                        onchange="changeLanguage()">
+                    <option value="English">English</option>
+                    <option value="Telugu">Telugu</option>
+                    <option value="Hindi">Hindi</option>
+                </select>
+
+                <p id="languageMessage">
+                    Language preference selected.
+                </p>
+            </div>
+
+            <!-- TRACKING -->
+            <div id="tracking" class="section">
+                <h2>Order Tracking 🚚</h2>
+
+                <input id="trackingNumber"
+                       placeholder="Enter order ID">
+
+                <button class="primary"
+                        onclick="trackOrder()">
+                    Track Order
+                </button>
+
+                <p id="trackingResult"></p>
+            </div>
+
+            <!-- SUPPORT -->
+            <div id="support" class="section">
+                <h2>Customer Support 💬</h2>
+
+                <p>Need help with your order?</p>
+
+                <a href="https://wa.me/919392636404"
+                   target="_blank">
+                    <button class="primary">
+                        Chat on WhatsApp
+                    </button>
+                </a>
+            </div>
+
+            <!-- REVIEWS -->
+            <div id="reviews" class="section">
+                <h2>Reviews & Photos ⭐</h2>
+
+                <label>Your Rating</label>
+                <select id="reviewRating">
+                    <option value="5">⭐⭐⭐⭐⭐</option>
+                    <option value="4">⭐⭐⭐⭐</option>
+                    <option value="3">⭐⭐⭐</option>
+                    <option value="2">⭐⭐</option>
+                    <option value="1">⭐</option>
+                </select>
+
+                <label>Your Review</label>
+                <textarea id="reviewText"
+                          placeholder="Write your review"></textarea>
+
+                <label>Upload Product Photo</label>
+                <input type="file"
+                       id="reviewPhoto"
+                       accept="image/*">
+
+                <button class="primary"
+                        onclick="submitReview()">
+                    Submit Review
+                </button>
+
+                <div id="reviewList"></div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<footer>
+    © 2026 FINEONE. All rights reserved.
+</footer>
+
+<script>
+function showSection(id, button) {
+    document.querySelectorAll(".section").forEach(section => {
+        section.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+
+    document.querySelectorAll(".sidebar button").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+}
+
+function saveProfile() {
+    const profile = {
+        name: document.getElementById("customerName").value,
+        email: document.getElementById("customerEmail").value,
+        phone: document.getElementById("customerPhone").value
+    };
+
+    localStorage.setItem("fineoneProfile", JSON.stringify(profile));
+
+    alert("Profile saved!");
+}
+
+function demoLogin() {
+    const name = document.getElementById("loginName").value;
+    const email = document.getElementById("loginEmail").value;
+
+    if (!name || !email) {
+        alert("Please enter name and email.");
+        return;
+    }
+
+    localStorage.setItem("fineoneDemoUser", JSON.stringify({
+        name: name,
+        email: email
+    }));
+
+    document.getElementById("loginMessage").textContent =
+        "Demo profile created successfully!";
+}
+
+function addWishlist() {
+    let wishlist = JSON.parse(
+        localStorage.getItem("fineoneWishlist") || "[]"
+    );
+
+    wishlist.push("FINEONE Product - ₹199");
+
+    localStorage.setItem(
+        "fineoneWishlist",
+        JSON.stringify(wishlist)
+    );
+
+    displayWishlist();
+}
+
+function displayWishlist() {
+    let wishlist = JSON.parse(
+        localStorage.getItem("fineoneWishlist") || "[]"
+    );
+
+    document.getElementById("wishlistItems").innerHTML =
+        wishlist.map(item => <div class="card">${item}</div>).join("");
+}
+
+function setTheme(theme) {
+    document.body.classList.toggle("dark", theme === "dark");
+
+    localStorage.setItem("fineoneTheme", theme);
+}
+
+function changeLanguage() {
+    const language = document.getElementById("languageSelect").value;
+
+    localStorage.setItem("fineoneLanguage", language);
+
+    document.getElementById("languageMessage").textContent =
+        "Selected language: " + language;
+}
+
+function trackOrder() {
+    const orderID = document.getElementById("trackingNumber").value;
+
+    document.getElementById("trackingResult").textContent =
+        "Order ID: " + orderID +
+        " — Tracking will be available after backend setup.";
+}
+
+function saveSettings() {
+    localStorage.setItem(
+        "fineoneNotifications",
+        document.getElementById("notifications").value
+    );
+
+    alert("Settings saved!");
+}
+
+function uploadProfile(event) {
+    const file = event.target.files[0];
+
+    if (file) {
+        const reader = new FileReader();
+
+        reader.onload = function(e) {
+            document.getElementById("profileImage").src = e.target.result;
+
+            localStorage.setItem(
+                "fineoneProfileImage",
+                e.target.result
+            );
+        };
+
+        reader.readAsDataURL(file);
+    }
+}
+
+function submitReview() {
+    const text = document.getElementById("reviewText").value;
+    const rating = document.getElementById("reviewRating").value;
+    const photo = document.getElementById("reviewPhoto").files[0];
+
+    if (!text) {
+        alert("Please write your review.");
+        return;
+    }
+
+    const review = {
+        text: text,
+        rating: rating,
+        photo: photo ? photo.name : ""
+    };
+
+    let reviews = JSON.parse(
+        localStorage.getItem("fineoneReviews") || "[]"
+    );
+
+    reviews.push(review);
+
+    localStorage.setItem(
+        "fineoneReviews",
+        JSON.stringify(reviews)
+    );
+
+    displayReviews();
+
+    alert("Review saved in this browser!");
+}
+
+function displayReviews() {
+    const reviews = JSON.parse(
+        localStorage.getItem("fineoneReviews") || "[]"
+    );
+
+    document.getElementById("reviewList").innerHTML =
+        reviews.map(review => `
+            <div class="card">
+                <p>Rating: ${"⭐".repeat(Number(review.rating))}</p>
+                <p>${review.text}</p>
+                <p>${review.photo ? "Photo: " + review.photo : ""}</p>
+            </div>
+        `).join("");
+}
+
+window.onload = function() {
+    const profile = JSON.parse(
+        localStorage.getItem("fineoneProfile") || "{}"
+    );
+
+    document.getElementById("customerName").value = profile.name || "";
+    document.getElementById("customerEmail").value = profile.email || "";
+    document.getElementById("customerPhone").value = profile.phone || "";
+
+    const savedTheme = localStorage.getItem("fineoneTheme");
+
+    if (savedTheme === "dark") {
+        document.body.classList.add("dark");
+    }
+
+    const savedLanguage = localStorage.getItem("fineoneLanguage");
+
+    if (savedLanguage) {
+        document.getElementById("languageSelect").value = savedLanguage;
+    }
+
+    const savedImage = localStorage.getItem("fineoneProfileImage");
+
+    if (savedImage) {
+        document.getElementById("profileImage").src = savedImage;
+    }
+
+    displayWishlist();
+    displayReviews();
+};
+</script>
+
+</body>
+</html>
